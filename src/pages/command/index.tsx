@@ -1,3 +1,5 @@
+import { Landscape } from '../../components/Landscape'
+import Taro from '@tarojs/taro'
 import { AssaultBrief } from '../../components/AssaultBrief'
 import { useMemo, useState } from 'react'
 import { Button, Text, View } from '@tarojs/components'
@@ -68,26 +70,15 @@ export default function CommandPage() {
   if (activeCampaigns.length === 0) {
     return (
       <View className='page-shell command-page'>
-        <View className='hero-banner hero-banner--empty'>
-          <View className='hero-kicker'>KNOWLEDGE IS TERRITORY</View>
-          <View className='hero-title'>让每一次学习，<Text>留下疆界。</Text></View>
-          <View className='hero-copy'>{campaigns.length ? '已有战役均已归档，成果仍保留在战史中。建立新战线，开始下一段学习。' : '时间是你唯一的部队，成果是夺城的军令，复习决定领地能否长久。'}</View>
-        </View>
-        <CampaignCreator />
+        <Landscape welcome section='学习战棋' title='开辟新战线' caption={campaigns.length ? '旧战役已归档，开启下一段旅程。' : '把目标绘成地图，专注学习，逐城攻克。'} />
+        <CampaignCreator onCreated={() => Taro.pageScrollTo({ scrollTop: 0, duration: 0 }).catch(() => undefined)} />
       </View>
     )
   }
 
   return (
     <View className='page-shell command-page'>
-      <View className='command-header'>
-        <View>
-          <View className='eyebrow'>FIELD COMMAND · 司令部</View>
-          <View className='page-title'>今日军令</View>
-          <View className='page-subtitle'>{activeCampaign?.title ?? '请选择战役'} · {formatCompactDate(now)}</View>
-        </View>
-        <View className='commander-seal'>知<small>域</small></View>
-      </View>
+      <Landscape section='司令部' title='今日军令' caption={(activeCampaign?.title ?? "请选择战役") + " · " + formatCompactDate(now)} />
 
       <AssaultBrief />
 

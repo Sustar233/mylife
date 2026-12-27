@@ -1,3 +1,5 @@
+import { DailyBudget } from '../../components/DailyBudget'
+import { Landscape } from '../../components/Landscape'
 import { useState } from 'react'
 import { Button, Text, View } from '@tarojs/components'
 import { DataManagement } from '../../components/DataManagement'
@@ -42,14 +44,7 @@ export default function AffairsPage() {
 
   return (
     <View className='page-shell affairs-page'>
-      <View className='affairs-header'>
-        <View>
-          <View className='eyebrow'>DOMESTIC AFFAIRS · 内务</View>
-          <View className='page-title'>行营内务</View>
-          <View className='page-subtitle'>提醒、幕僚与存档各归其位，需要时再展开处理。</View>
-        </View>
-        <View className='affairs-seal'><Text>务</Text><small>井然有序</small></View>
-      </View>
+      <Landscape section='内务' title='行营内务' caption='管理学习提醒、幕僚和本地存档。' />
 
       <View className='affairs-tabs'>
         {([
@@ -95,10 +90,10 @@ export default function AffairsPage() {
 
           {activeCampaign && <View className='paper-card'>
             <View className='section-title'>每日学习兵力 · 当前 {activeCampaign.dailyTroops} 分钟</View>
-            <View className='chip-row'>{[120, 240, 420, 540, 720].map((minutes) => <Button key={minutes} className='chip' onClick={() => {
+            <DailyBudget value={activeCampaign.dailyTroops} onChange={minutes => {
               const result = actions.applyMapOperation((current) => ({ ...current, profile: { ...current.profile, dailyTroops: minutes }, campaigns: current.campaigns.map((campaign) => campaign.id === activeCampaign.id ? { ...campaign, dailyTroops: minutes } : campaign) }))
               if (!result.ok) showUserToast(result.message)
-            }}>{minutes / 60} 小时{activeCampaign.dailyTroops === minutes ? ' ✓' : ''}</Button>)}</View>
+            }} />
           </View>}
 
           <View className='paper-card archive-card'>

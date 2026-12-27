@@ -1,4 +1,5 @@
-import { Text, View } from '@tarojs/components'
+import { Landscape } from '../../components/Landscape'
+import { View } from '@tarojs/components'
 import { RewardStore } from '../../components/RewardStore'
 import { useWorld } from '../../state/world-context'
 import './index.scss'
@@ -10,14 +11,7 @@ export default function TreasuryPage() {
 
   return (
     <View className='page-shell treasury-page'>
-      <View className='treasury-page-header'>
-        <View>
-          <View className='eyebrow'>TREASURY · 国库</View>
-          <View className='page-title'>军饷与犒赏</View>
-          <View className='page-subtitle'>把每一次真实投入，兑换成值得期待的休息与奖励。</View>
-        </View>
-        <View className='treasury-page-seal'><Text>赏</Text><small>有功必录</small></View>
-      </View>
+      <Landscape section='国库' title='军饷与犒赏' caption='用每一次专注，换一份喜欢的奖励。' />
       <RewardStore />
     </View>
   )

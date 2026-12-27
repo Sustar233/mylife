@@ -44,21 +44,21 @@ function tracePolygon(context: CanvasContext, points: MapPosition[], width: numb
 }
 
 function regionColor(region: CampaignRegion, mode: MapMode): string {
-  if (region.contested) return '#8a735c'
+  if (region.contested) return '#dda144'
   if (region.controlled) {
-    if (mode === 'stability') return region.stability >= 80 ? '#647a78' : region.stability >= 50 ? '#82908a' : '#a18463'
-    return '#71898b'
+    if (mode === 'stability') return region.stability >= 80 ? '#08765f' : region.stability >= 50 ? '#6bac8c' : '#e3ac55'
+    return '#27977d'
   }
-  if (!region.available) return '#a39d8e'
-  return '#7b6660'
+  if (!region.available) return '#a7bcb6'
+  return '#dc8261'
 }
 
 function nodeColor(node: DerivedTerritoryNode, mode: MapMode): string {
-  if (node.effectiveState === 'locked') return '#a39d8e'
-  if (node.effectiveOwner === 'rebel' || node.effectiveState === 'contested') return '#9b805c'
-  if (node.effectiveOwner === 'enemy') return '#7b6660'
-  if (mode === 'stability') return node.effectiveStability >= 80 ? '#647a78' : node.effectiveStability >= 50 ? '#82908a' : '#a18463'
-  return '#71898b'
+  if (node.effectiveState === 'locked') return '#a7bcb6'
+  if (node.effectiveOwner === 'rebel' || node.effectiveState === 'contested') return '#dda144'
+  if (node.effectiveOwner === 'enemy') return '#dc8261'
+  if (mode === 'stability') return node.effectiveStability >= 80 ? '#08765f' : node.effectiveStability >= 50 ? '#6bac8c' : '#e3ac55'
+  return '#27977d'
 }
 
 function drawHatching(context: CanvasContext, cell: TerritoryCell, width: number, height: number, color: string) {
@@ -76,7 +76,7 @@ function drawHatching(context: CanvasContext, cell: TerritoryCell, width: number
 
 function drawChartBase(context: CanvasContext, width: number, height: number) {
   context.clearRect(0, 0, width, height)
-  context.setFillStyle('#cbbd9b')
+  context.setFillStyle('#e2f1ed')
   context.fillRect(0, 0, width, height)
   context.setStrokeStyle('rgba(50, 55, 51, .09)')
   context.setLineWidth(1)
@@ -213,7 +213,7 @@ export function TerritoryMap({
           context.save()
           context.setShadow(0, 10, 24, 'rgba(49, 45, 37, .28)')
           tracePolygon(context, renderedOutline, rect.width, rect.height)
-          context.setFillStyle('#b8aa89'); context.fill(); context.restore()
+          context.setFillStyle('#8eb7ac'); context.fill(); context.restore()
 
           renderedOverviewCells.forEach((cell) => {
             const region = overviewRegionById.get(cell.id)
@@ -242,7 +242,7 @@ export function TerritoryMap({
             context.moveTo(a.x, a.y); context.lineTo(b.x, b.y); context.stroke()
           })
           tracePolygon(context, renderedOutline, rect.width, rect.height)
-          context.setStrokeStyle('#3f4540'); context.setLineWidth(4); context.stroke()
+          context.setStrokeStyle('#20574d'); context.setLineWidth(4); context.stroke()
         } else {
           const positions = localPositions
           focusedRegion.nodes.forEach((node) => {
@@ -265,7 +265,7 @@ export function TerritoryMap({
             const radius = node.role === 'regional_capital' || node.role === 'campaign_capital' ? 38 : 27
             context.beginPath(); context.arc(target.x, target.y, radius, 0, Math.PI * 2)
             context.setFillStyle(nodeColor(node, mode)); context.fill()
-            context.setStrokeStyle(node.id === selectedNodeId ? '#344f55' : '#454943')
+            context.setStrokeStyle(node.id === selectedNodeId ? '#a53316' : '#fff9e8')
             context.setLineWidth(node.id === selectedNodeId ? 6 : 3); context.stroke()
           })
         }
@@ -342,7 +342,7 @@ export function TerritoryMap({
           <View key={region.id} role='button' ariaLabel={`进入${region.name}，当前进度${region.progressPercent}%`} className={`territory-node region-marker ${region.controlled ? 'territory-node--self' : region.contested ? 'territory-node--contested' : region.available ? 'territory-node--enemy' : 'territory-node--locked'}`} style={{ left: `${cell.centroid.x}%`, top: `${top}%` }} onClick={() => onSelectRegion(region.name)}>
             <View className='node-designation'>{region.finalRegion ? 'HQ' : `R-${String(index + 1).padStart(2, '0')}`}</View>
             <View className='node-label-row'><Text className='node-symbol'>{region.finalRegion ? '★' : '▰'}</Text><Text className='node-name'>{region.name}</Text></View>
-            <View className='node-state'>{region.controlled ? '已控制' : region.contested ? '战况告急' : `${region.progressPercent}% · 进入区域`}</View>
+            <View className='node-state'>{region.controlled ? '已控制' : region.contested ? '战况告急' : `${region.progressPercent}% ›`}</View>
           </View>
         )
       })}

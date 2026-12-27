@@ -1,9 +1,21 @@
-.creator-head { display: flex; align-items: flex-start; justify-content: space-between; }
-.creator-step { margin-top: 4px; padding: 7px 13px; border: 1px solid #8b8068; color: #4c6466; background: rgba(80, 102, 106, .1); font-family: Consolas, monospace; font-size: 19px; }
-.template-card { display: flex; align-items: center; padding: 16px; border: 1px solid #52696b; border-top-width: 3px; background: rgba(80, 102, 106, .13); }
-.template-seal { display: flex; flex: 0 0 50px; align-items: center; justify-content: center; height: 50px; margin-right: 16px; border: 1px solid #6f765f; color: #f1e8d2; background: #586866; font-family: "STKaiti", "KaiTi", serif; font-size: 27px; font-weight: 900; }
-.template-name { color: #30332e; font-size: 24px; font-weight: 900; }
-.template-tagline { margin-top: 7px; color: #747066; font-size: 19px; line-height: 1.4; }
-.import-hint { margin: -2px 0 14px; color: #716e64; font-size: 21px; line-height: 1.55; }
-.import-list { max-height: 230px; overflow-y: auto; }
-.create-button { margin-top: 29px; }
+.creator-grid { display: grid; grid-template-columns: minmax(0,1fr); gap: 24px; }
+.creator-grid .creator-block { margin-top: 0; min-width: 0; }
+.creator-index { color: #bb492e; margin-right: 16px; font: italic 32px Georgia,serif; }
+.template-card { display: flex; gap: 17px; align-items: center; background: #edf5ee; border-radius: 16px; padding: 18px; }
+.template-seal { flex: none; background: #176754; color: #fff9df; border-radius: 12px; padding: 10px 14px; font: bold 32px KaiTi,serif; }
+.template-name { font-size: 27px; font-weight: bold; }
+.template-tagline, .import-hint { color: #586f66; font-size: 22px; line-height: 1.6; margin-top: 8px; }
+.creator-modes { display: grid; gap: 12px; grid-template-columns: repeat(2,minmax(0,1fr)); }
+
+.creator-block .chip { padding: 16px 8px; width: 100%; }
+.creator-block .text-area { min-height: 0; height: 118px; line-height: 1.55; }
+.import-toggle { display: flex; justify-content: space-between; align-items: center; margin: 22px 0 0; padding: 22px 0; color: #215949; font-size: 24px; background: transparent; border-top: 1px solid #dee7e1; border-radius: 0; line-height: 1.5; }
+.import-list { margin-top: 16px; max-height: 330px; overflow-y: auto; }
+.import-list .chip { width: auto; padding: 12px 18px; }
+.creator-block .create-button { margin-top: 20px; width: 100%; }
+@media (min-width: 850PX) {
+  .creator-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 32px; }
+  .creator-block { display: flex; flex-direction: column; }
+  .creator-block .create-button { margin-top: auto; }
+  .import-toggle, .import-list { margin-bottom: 18px; width: 100%; }
+}

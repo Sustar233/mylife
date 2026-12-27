@@ -1,3 +1,4 @@
+import { Landscape } from '../../components/Landscape'
 import { useMemo, useState } from 'react'
 import { Image, Text, View } from '@tarojs/components'
 import { EVENT_ICONS } from '../../domain/presentation'
@@ -37,14 +38,9 @@ export default function ChroniclePage() {
 
   return (
     <View className='page-shell chronicle-page'>
-      <View className='chronicle-header'>
-        <View>
-          <View className='eyebrow'>THE GRAND CHRONICLE · 战史</View>
-          <View className='page-title'>疆域纪年</View>
-          <View className='page-subtitle'>所有投入与成果都保留，即使领地暂时失守。</View>
-        </View>
+      <Landscape section='战史' title='疆域纪年' caption='回顾学习时长、战役进度与成果。'>
         <View className='storage-badge'><Text>本地</Text><small>存档 v{world.version}</small></View>
-      </View>
+      </Landscape>
 
       <NpcGuide
         role='historian'

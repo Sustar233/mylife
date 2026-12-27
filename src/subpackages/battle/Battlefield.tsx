@@ -64,7 +64,7 @@ export const Battlefield = memo(function Battlefield({
         <View className='battlefield-title'>{title}</View>
         <View className='battlefield-criteria'><Text>本次军令</Text>{victoryCriteria}</View>
         <View className='timer-wrap'>
-          <View className='timer-ring' style={{ background: `conic-gradient(#536b70 ${timePercent}%, rgba(72,78,72,.12) ${timePercent}%)` }}>
+          <View className='timer-ring' style={{ background: `conic-gradient(#ffbd67 ${timePercent}%, rgba(255,255,255,.35) ${timePercent}%)` }}>
             <View className='timer-inner'>
               <Text className='timer-value'>{formatDuration(remainingSeconds)}</Text>
               <Text className='timer-plan'>{remainingSeconds > 0 ? `已投入 ${formatDuration(elapsedSeconds)}` : '计划完成 · 可提交战果'}</Text>

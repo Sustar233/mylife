@@ -1,13 +1,14 @@
+import { Landscape } from '../../components/Landscape'
 import { getCampaignRegions } from '../../domain/regions'
 import { STATE_LABELS } from '../../domain/presentation'
 import { AssaultBrief } from '../../components/AssaultBrief'
 import { lazy, Suspense, useEffect, useMemo, useState } from 'react'
-import { Text, View } from '@tarojs/components'
+import { Button, Text, View } from '@tarojs/components'
 import { NodeDossier } from '../../components/NodeDossier'
 import { NpcGuide } from '../../components/NpcGuide'
 import { TerritoryMap } from '../../components/TerritoryMap'
 import type { DerivedTerritoryNode, SessionMode } from '../../domain/types'
-import { openPage, showUserToast } from '../../services/taro-ui'
+import { openPage, openTab, showUserToast } from '../../services/taro-ui'
 import { useWorld } from '../../state/world-context'
 import './index.scss'
 
@@ -56,26 +57,20 @@ export default function MapPage() {
   if (!activeCampaign) {
     return (
       <View className='page-shell empty-map-page'>
-        <View className='empty-map-mark'>⌖</View>
-        <View className='page-title'>尚无战役地图</View>
-        <View className='page-subtitle'>请先前往司令部建立第一条战线。</View>
+        <Landscape welcome section='疆域地图' title='尚无战役地图' caption='在司令部建立战线，解锁第一张学习地图。' />
+        <Button className='primary-button' onClick={() => openTab('/pages/command/index')}>前往司令部</Button>
       </View>
     )
   }
 
   return (
     <View className='page-shell map-page'>
-      <View className='map-header'>
-        <View>
-          <View className='eyebrow'>WORLD THEATRE · 世界地图</View>
-          <View className='page-title'>{activeCampaign.title}</View>
-          <View className='page-subtitle'>{activeCampaign.goal}</View>
-        </View>
+      <Landscape section='疆域地图' title={activeCampaign.title} caption={activeCampaign.goal}>
         <View className='map-header-actions'>
           <View className={`map-edit-toggle ${showEditor ? 'map-edit-toggle--active' : ''}`} onClick={() => setShowEditor((value) => !value)}>{showEditor ? '退出规划' : '编辑版图'}</View>
           <View className='campaign-progress-seal'><Text>{activeCampaign.progressPercent}%</Text><small>版图</small></View>
         </View>
-      </View>
+      </Landscape>
 
       <AssaultBrief />
 
@@ -108,6 +103,14 @@ export default function MapPage() {
             : `已进入「${selectedRegion}」。当前选中「${selectedNode?.title ?? selectedRegion}」。`}
       />
 
+      <TerritoryMap
+        campaign={activeCampaign}
+        selectedRegion={selectedRegion}
+        selectedNodeId={selectedNodeId}
+        onSelectRegion={(region) => { setSelectedRegion(region); setSelectedNodeId(undefined) }}
+        onBackToOverview={() => { setSelectedRegion(undefined); setSelectedNodeId(undefined) }}
+        onSelectNode={(node) => setSelectedNodeId(node.id)}
+      />
       {!selectedRegion && <View className='paper-card study-route'>
         <View className='section-title'>学习路线 · 点击科目展开任务</View>
         <View className='muted'>各科可并行推进：考纲研读 → 专项练习 → 科目验收；全部科目通过后进入综合验收。地图色块表示学习科目，不是地理位置。</View>
@@ -122,14 +125,6 @@ export default function MapPage() {
         })}
       </View>}
 
-      <TerritoryMap
-        campaign={activeCampaign}
-        selectedRegion={selectedRegion}
-        selectedNodeId={selectedNodeId}
-        onSelectRegion={(region) => { setSelectedRegion(region); setSelectedNodeId(undefined) }}
-        onBackToOverview={() => { setSelectedRegion(undefined); setSelectedNodeId(undefined) }}
-        onSelectNode={(node) => setSelectedNodeId(node.id)}
-      />
       {showEditor && (
         <Suspense fallback={<View className='paper-card editor-loading'>正在展开版图规划台…</View>}>
           <MapEditor campaign={activeCampaign} selectedRegion={selectedRegion} selectedNode={selectedNode} onClose={() => setShowEditor(false)} />
